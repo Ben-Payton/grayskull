@@ -202,9 +202,9 @@ def get_opensource_license(license_spdx: str) -> dict:
     for lic in opensource:
         if lic["id"] == license_spdx:
             return lic
-        for _id in lic["identifiers"]:
-            if _id["scheme"].lower() == "spdx" and license_spdx == _id["identifier"]:
-                return lic
+        # for _id in lic["identifiers"]:
+        #     if _id["scheme"].lower() == "spdx" and license_spdx == _id["identifier"]:
+        #         return lic
     return {}
 
 
@@ -216,7 +216,7 @@ def read_licence_cache():
 @lru_cache(maxsize=10)
 def get_opensource_license_data() -> list:
     try:
-        response = requests.get(url="https://opensource.org/api/license/", timeout=5)
+        response = requests.get(url="https://opensource.org/api/license", timeout=5)
     except requests.exceptions.RequestException:
         return read_licence_cache()
     if response.status_code != 200:
